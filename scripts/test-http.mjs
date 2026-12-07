@@ -95,7 +95,7 @@ try {
   assert.equal(call(citeHandler, request('GET', '/v1/cite?paper=nope')).statusCode, 404);
   assert.equal(call(methodHandler, request('GET', '/v1/method?method=valuation')).statusCode, 400);
   assert.equal(call(methodHandler, request('GET', '/v1/method')).statusCode, 400);
-  assert.match(json(call(sampleHandler, request('GET', '/v1/sample'))).sample.text, /\$331,225/);
+  assert.match(json(call(sampleHandler, request('GET', '/v1/sample'))).sample.text, /\$555K/);
   assert.match(json(call(engageHandler, request('GET', '/v1/engage'))).text, /950/);
 
   // The Technical Library: the list, one page, one section, full text, validation, citations.

@@ -455,7 +455,7 @@ async function main() {
   assert.ok(badMethod.payload.error || badMethod.payload.result?.isError);
 
   const sumPart = out(await call('x1', 'get_sample_strategy', {})).sample;
-  assert.match(sumPart.text, /\$331,225/);
+  assert.match(sumPart.text, /\$555K/);
   const overview = out(await call('x2', 'get_sample_strategy', { part: 'register' })).sample;
   assert.match(overview.text, /^\| Section \| Ten years \| Lines \|$/m, 'register without a section is an overview');
   assert.ok(overview.text.length < 3000);

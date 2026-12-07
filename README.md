@@ -121,7 +121,7 @@ A **Capital Strategy** is a ten-year view of what one building is likely to need
 - **[The Capital Register](https://moyneross.com/methodology/capital-register)**: the line-by-line document behind every strategy, with condition, action, timing, cost, impact and confidence on every row and the cost basis behind every figure.
 - **[The MR Index](https://moyneross.com/methodology/mr-index)**: how much of the building needs attention, how serious it is and how soon, read element by element onto one band from MR 1 to MR 5. No costs take part.
 
-See one: the [sample Capital Strategy](https://moyneross.com/samples/capital-strategy), a real strategy for an industrial warehouse and office in outer-eastern Melbourne with identifying details changed. $331,225 of planning allowances over ten years, MR 2.
+See one: the [sample Capital Strategy](https://moyneross.com/samples/capital-strategy), a real strategy for an industrial warehouse and office in outer-eastern Melbourne with identifying details changed. $555K of planning allowances over ten years (about $926 per m²), MR 3.
 
 The relationship has [three stages](https://moyneross.com/#how-we-work), each available on its own: **your strategy**, prepared and reviewed by Moyne Ross before release; **working it through**, where the questions it raises are settled with the owner's plans and records; and **ongoing**, where the strategy is kept as a [living record](https://moyneross.com/insights/the-living-record).
 

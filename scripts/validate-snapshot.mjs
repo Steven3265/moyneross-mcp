@@ -6,11 +6,13 @@ const snap = JSON.parse(text);
 const errors = [];
 
 const SECRET = /(SUPABASE_(?:SERVICE_ROLE|ANON)_KEY|STRIPE_(?:SECRET|RESTRICTED)_KEY|ANTHROPIC_API_KEY|OPENAI_API_KEY|AWS_SECRET_ACCESS_KEY|-----BEGIN (?:RSA|EC|OPENSSH|PRIVATE) PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bsk-(?:proj-|ant-)?[A-Za-z0-9_]{20,})/i; // keys start at a word boundary, so 'risk-is-in-the-...' anchors do not match
-// The sample strategy is a real building with identifying details changed.
-// Its title plan, unit and street address must never appear anywhere; its
-// suburb must never appear in the sample itself (papers may name places).
-const SAMPLE_IDENTIFIERS = /PS630577|\b428 M(oun)?t\.? Dandenong|\bUnit 10\b/i;
-const SAMPLE_PLACES = /Kilsyth|Dandenong|Mt\.? Dandenong|Bayswater|Croydon/i;
+// The sample strategy is a real building with its address replaced by a
+// fictional one. Since December 2026 that address is Unit 10, 42 Enterprise
+// Circuit, Bayswater North, so "Unit 10" and "Bayswater" are allowed. The
+// earlier sample's title plan and street address must still never appear
+// anywhere, and its suburbs never in the sample itself (papers may name places).
+const SAMPLE_IDENTIFIERS = /PS630577|\b428 M(oun)?t\.? Dandenong/i;
+const SAMPLE_PLACES = /Kilsyth|Dandenong|Mt\.? Dandenong|Croydon/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 if (snap.schemaVersion !== 3) errors.push('Unexpected snapshot schema version.');
@@ -148,7 +150,11 @@ else {
 
 if (snap.methods.map((m) => m.id).sort().join() !== 'capital-register,mr-index') errors.push('Methods must be the Capital Register and the MR Index.');
 for (const m of snap.methods) if (m.text.length < 2000) errors.push(`${m.id}: method text looks truncated`);
-if (!/\$331,225/.test(snap.sample.text) || !/Cost basis/.test(snap.sample.text)) errors.push('Sample text is missing its figures or register.');
+// The sample's headline ten-year figure, and its register as the connector
+// serves it (rebuilt by scripts/sample-register.mjs, with a Cost basis
+// column): if either is missing, the page changed shape or the snapshot read
+// it badly. Update the figure here when the sample is replaced.
+if (!/\$555K/.test(snap.sample.text) || !/^## The Capital Register$/m.test(snap.sample.text) || !/^\| Item \| Element \| Condition .*\| Cost basis \|$/m.test(snap.sample.text)) errors.push('Sample text is missing its figures or register.');
 if (!snap.engagement.text.startsWith('## Working with Moyne Ross') || !/950/.test(snap.engagement.text)) errors.push('Engagement text is missing or incomplete.');
 
 if (errors.length) {

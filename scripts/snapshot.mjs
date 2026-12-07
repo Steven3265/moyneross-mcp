@@ -10,6 +10,8 @@
 //                                retrieval benchmark builds it
 //   /llms.txt                    "Working with Moyne Ross" and the FAQs
 //   /methodology/*, /samples/*   the methodology pages and the sample strategy
+//                                (its register read from the page's embedded
+//                                data: see sample-register.mjs)
 //   /technical/export.json       the Technical Library: one page per element and
 //                                functional space of the Building Check
 //                                Framework, built by scripts/build_technical.py
@@ -26,6 +28,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { contentArea, htmlToMarkdown } from './html-to-markdown.mjs';
+import { sampleMarkdown } from './sample-register.mjs';
 
 const SITE = process.env.MOYNEROSS_SITE || 'https://moyneross.com';
 // Where the files are read from, when that is not the live site: a local
@@ -181,7 +184,7 @@ export async function buildSnapshot() {
       { id: 'capital-register', title: 'The Capital Register', url: `${SITE}/methodology/capital-register`, summary: 'The line-by-line capital document behind every Capital Strategy: condition, action, timing, cost, impact and confidence on every row, with the cost basis behind every figure.', text: pageMarkdown(register, `${SITE}/methodology/capital-register`) },
       { id: 'mr-index', title: 'The MR Index', url: `${SITE}/methodology/mr-index`, summary: 'The decision layer: how much attention a building needs and how soon, read element by element and placed on a band from MR 1 to MR 5. No costs take part; it is calculated from the register, not guessed by a model.', text: pageMarkdown(mrIndex, `${SITE}/methodology/mr-index`) },
     ],
-    sample: { title: 'Sample Capital Strategy: industrial warehouse and office', url: `${SITE}/samples/capital-strategy`, interactiveUrl: `${SITE}/samples/strategy`, text: pageMarkdown(sample, `${SITE}/samples/capital-strategy`) },
+    sample: { title: 'Sample Capital Strategy: industrial warehouse and office', url: `${SITE}/samples/capital-strategy`, interactiveUrl: `${SITE}/samples/strategy`, text: sampleMarkdown(sample, pageMarkdown(sample, `${SITE}/samples/capital-strategy`)) },
     engagement: { url: `${SITE}/assistants`, text: section(llms, '## Working with Moyne Ross', '## Homechecker') },
     technical: {
       name: 'Moyne Ross Technical Library',
