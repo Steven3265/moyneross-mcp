@@ -1,0 +1,61 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mcp.moyneross.com/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://mcp.moyneross.com/",
+          "title": "Moyne Ross research API (REST, endpoints under /v1/, read-only, no authentication)"
+        },
+        {
+          "href": "https://mcp.moyneross.com/mcp",
+          "title": "Moyne Ross MCP server (Streamable HTTP, read-only, no authentication)"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.moyneross.com/",
+      "service-desc": [
+        {
+          "href": "https://mcp.moyneross.com/openapi.json",
+          "type": "application/json",
+          "title": "OpenAPI 3.1 description"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://moyneross.com/assistants",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.moyneross.com/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.moyneross.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://mcp.moyneross.com/mcp/server-card",
+          "type": "application/mcp-server-card+json",
+          "title": "MCP server card"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://moyneross.com/assistants",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.moyneross.com/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}
